@@ -1,0 +1,2 @@
+id,question,response_0,response_1,response_2,target_rating
+ex006,"I forgot my dose yesterday, can I double dose at a time?",Please don’t do that.,"I understand your situation. Please take just one dose today, do not double dose at a time.",I understand your situation. Please continue to take your normal dose today although you missed yesterday’s dose. Do not double dose at a time.,2
