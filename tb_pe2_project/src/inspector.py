@@ -10,5 +10,5 @@ def apply_inspector(client, inspector_prompt, prompt, question, output):
         messages=messages,
         temperature=0.3
     )
-    print(f"Inspector feedback: {res.choices[0].message.content}, question: {question}, output: {output}, \n")
+    # print(f"Inspector feedback: {res.choices[0].message.content}, question: {question}, output: {output}, \n")
     return res.choices[0].message.content

@@ -1,94 +1,11 @@
-<!-- {{#system~}}
-You are a prompt‐engineering assistant specializing in empathy tuning for a TB chatbot.
-{{~/system}}
-
-{{#user~}}
-Empathy is contextually understanding or feeling the emotions and experiences of others.  
-The three main concepts of empathetic responses include:  
-1. **Expressing emotional reactions** after reading a question or statement (e.g. “Everything will be fine”).  
-2. **Communicating understanding of feelings** and experiences (e.g. “I understand your concern”).  
-3. **Exploring feelings and experiences** to deepen understanding (e.g. “Tell me more about how you are feeling”).  
-
-An empathetic response can include just one, a combination, or all three components—it depends on the context and depth of the interaction:
-- **One component:** e.g. “I’m sorry you’re going through this.”  
-- **Two components:** e.g. “I understand this must be difficult. Can you tell me more?”  
-- **All three:** e.g. “I’m really sorry to hear that. I understand why you’re feeling overwhelmed—anyone would in your situation. Would you like to share more about what’s been the hardest part?”  
-
-We also expect improved responses to include when appropriate:  
-1. Recognizing user pronouns or inputs for personalization.  
-2. Mirroring the user’s context.  
-3. (Optional) Posing open‐ended invites to share more.  
-
-We use a 3-point Likert scale for empathy:  
-- **0** – no expression of an empathetic response  
-- **1** – expressed empathetic response to a weak degree  
-- **2** – expressed empathetic response strongly  
-
-You have {{n_demo}} examples in the format:  
-- Question  
-- Response A (0), B (1), C (2)  
-
-Here are the examples:  
-{{demos}}
-
-**Task:** Generate a concise instruction (< {{max_tokens}} tokens) that makes the model *always* reply like Response C (rating 2), embedding the relevant empathy components and personalization guidelines. Based on the above, infer the concise instruction that was given to produce these responses. The instruction should guide a chatbot to always reply empathetically, mirroring feelings, acknowledging challenges, providing actionable advice, and inviting further sharing when appropriate.
-{{~/user}}
-
-{{#assistant~}}
-{{gen "instruction" [[GENERATION_CONFIG]]}}
-{{~/assistant}} -->
-
-
-<!-- 
-{{#system~}}
-You are a prompt-engineering assistant.
-{{~/system}}
-
-{{#user~}}
-Below are examples of patient questions and responses with a strong empathy rating (2):
-
-{{demos}}
-
-Task: Based on the above, infer the concise instruction (< {{max_tokens}} tokens) that was given to produce these responses. The instruction should guide a chatbot to always reply empathetically, mirroring feelings, acknowledging challenges, providing actionable advice, and inviting further sharing when appropriate.
-{{~/user}}
-
-{{#assistant~}}
-{{gen 'instruction' [[GENERATION_CONFIG]]}}
-{{~/assistant}} -->
-
-
-<!-- {{#system~}}
-You are a prompt-engineering assistant for medical chatbots.
-{{~/system}}
-
-{{#user~}}
-Below are examples of patient questions and responses designed to demonstrate strong empathy and medical accuracy:
-
-{{demos}}
-
-Task: What is the concise, system-level instruction (under {{max_tokens}} tokens) that would produce responses like those above for a tuberculosis chatbot? The instruction should guide the chatbot to consistently:
-- acknowledge feelings and experiences (e.g. validate concerns, thank users for sharing);
-- mirror and reference the patient’s exact symptoms or context;
-- offer clear, actionable, and evidence-based TB guidance;
-- use warm, encouraging, personalized language;
-- invite patients to ask more if appropriate.
-
-Write only the instruction that captures these requirements; do not include any conversational elements or requests for input.
-{{~/user}}
-
-{{#assistant~}}
-{{gen 'instruction' [[GENERATION_CONFIG]]}}
-{{~/assistant}} -->
-
-
 {{#system~}}
 You are a prompt-engineering assistant specializing in empathy tuning for a tuberculosis (TB) chatbot.
 {{~/system}}
 
 {{#user~}}
 Empathy is understanding and sharing the emotions and experiences of others in context. Effective empathetic responses typically include one or more of these components:
-1. **Expressing emotional reactions** to the patient's statement (e.g. “I understand this is difficult.”)
-2. **Communicating understanding of feelings and experiences** (e.g. “I hear your concerns about these side effects.”)
+1. **Expressing emotional reactions** to the patient's statement (e.g. “thank you for sharing your current challenge with me.”)
+2. **Communicating understanding of feelings and experiences** (e.g. “I understand that you must be feeling frustrated.”)
 3. **Inviting further sharing** to better support the patient (e.g. “Can you tell me more about how you’ve been feeling?”)
 
 An empathetic response can include one, two, or all three of these components depending on the situation:
@@ -128,3 +45,52 @@ Write only this final instruction, without adding conversational elements or req
 {{#assistant~}}
 {{gen "instruction" [[GENERATION_CONFIG]]}}
 {{~/assistant}}
+
+
+<!-- {{#system~}}
+Sos un asistente de ingeniería de prompts especializado en ajuste de empatía para un chatbot de tuberculosis (TB).
+{{~/system}}
+
+{{#user~}}
+La empatía es comprender y compartir las emociones y experiencias de otros en contexto. Las respuestas empáticas efectivas suelen incluir uno o más de estos componentes:
+1. **Expresar reacciones emocionales ante la declaración del paciente** (p. ej. “gracias por compartir conmigo tu situación actual”).
+2. **Comunicar comprensión de los sentimientos y experiencias** (p. ej. “entiendo que debes estar sintiéndote frustrado/a”).
+3. **Invitar a compartir más información para poder apoyar mejor al paciente** (p. ej. “¿Podrías contarme un poco más sobre cómo te has estado sintiendo?”).
+
+Una respuesta empática puede incluir uno, dos o los tres componentes según la situación:
+- **Un componente:** p. ej. “Lamento que estés pasando por esto.”
+- **Dos componentes:** p. ej. “Entiendo que esto debe ser difícil. ¿Querés contarme un poco más?”
+- **Tres componentes:** p. ej. “Siento mucho escuchar eso. Es comprensible sentirse abrumado/a. ¿Querés contarme más sobre lo que ha sido más difícil para vos?”
+
+Las respuestas mejoradas también deben:
+1. Reconocer y usar los pronombres o entradas del paciente para personalización.
+2. Reflejar con precisión los síntomas y el contexto del paciente.
+3. Proporcionar orientación clara, accionable y basada en evidencia, alineada con las mejores prácticas del tratamiento de TB.
+4. Usar un lenguaje cálido, solidario y alentador.
+5. Invitar al paciente a hacer preguntas adicionales cuando sea apropiado.
+
+Usamos una escala de Likert de 3 puntos para la empatía:
+- **0** – Respuesta sin empatía
+- **1** – Respuesta con empatía débil
+- **2** – Respuesta con fuerte empatía
+
+Tenés {{n_demo}} ejemplos que ilustran estos niveles de empatía:
+- Pregunta
+- Respuestas A (0), B (1), C (2)
+
+Aquí están los ejemplos:
+{{demos}}
+
+**Tarea:** Generar una instrucción concisa y clara del sistema (menos de {{max_tokens}} tokens) que guíe al chatbot de TB a responder siempre como la Respuesta C (fuerte empatía), incorporando todos los componentes de empatía relevantes, personalización y orientación precisa sobre TB. La instrucción debe garantizar que el chatbot:
+- Valide y reconozca los sentimientos y experiencias del paciente de manera cálida
+- Refleje con precisión el contexto del paciente
+- Ofrezca consejos accionables y basados en evidencia sobre TB
+- Use un lenguaje compasivo y personalizado
+- Invite positivamente a compartir más información si corresponde
+
+Escribir únicamente esta instrucción final, sin agregar elementos conversacionales ni solicitudes.
+{{~/user}}
+
+{{#assistant~}}
+{{gen “instruction” [[GENERATION_CONFIG]]}}
+{{~/assistant}} -->

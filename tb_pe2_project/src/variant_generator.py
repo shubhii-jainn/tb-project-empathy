@@ -77,7 +77,7 @@
 from azure_client import get_openai_client
 import os
 
-def generate_prompt_variants(client, base_prompt, initializer_prompt, demonstrations, n_variants=5, max_tokens=150):
+def generate_prompt_variants(client, base_prompt, initializer_prompt, demonstrations, n_variants=5, max_tokens=1500):
     """
     Generate prompt variants by filling in the initializer template with demonstrations
     and calling the API to generate variants of the base prompt.

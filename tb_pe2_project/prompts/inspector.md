@@ -30,3 +30,36 @@ Reason: <diagnose missing empathy elements> Revision: <complete rating-2 reply>
 {{#assistant~}}
 {{gen 'feedback' [[GENERATION_CONFIG]]}}
 {{~/assistant}}
+
+<!-- {{#system~}}
+Sos un asistente de ingeniería de prompts encargado de diagnosticar y corregir la deriva de empatía.
+{{~/system}}
+
+{{#user~}}
+Apuntamos a **calificación 2** (“respuesta empática expresada fuertemente”) en nuestra escala de Likert. Tales respuestas deben incluir:  
+1. Una reacción emocional genuina o una disculpa.  
+2. Reflejo exacto del síntoma o preocupación del usuario.  
+3. Consejos concisos y accionables.  
+4. Personalización mediante pronombre o nombre.  
+*(Opcional) Una invitación abierta a compartir más si resulta natural.*  
+
+**Prompt actual del sistema:**  
+{{prompt}}
+
+**Pregunta del usuario:**  
+{{input}}
+
+**Salida del modelo (calificación < 2):**  
+{{output}}
+
+**Tarea:**  
+1. Identificar cuál de los cuatro elementos requeridos de empatía falta y por qué.  
+2. Reescribir la respuesta para que cumpla completamente con los cuatro requisitos de empatía (más la invitación si corresponde).
+
+**Formato:**  
+Reason: <diagnóstico de los elementos de empatía faltantes> Revision: <respuesta completa con calificación 2>
+{{~/user}}
+
+{{#assistant~}}
+{{gen ‘feedback’ [[GENERATION_CONFIG]]}}
+{{~/assistant}} -->

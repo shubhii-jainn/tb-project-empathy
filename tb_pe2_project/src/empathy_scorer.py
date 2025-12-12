@@ -20,5 +20,5 @@ def score_empathy(client, question, response, empathy_prompt):
         raise ValueError(f"Could not parse empathy rating from: {content}")
     score = int(match.group(1))
     reason = match.group(2)
-    print(f"Empathy score: {score}, Reason: {reason}, question: {question}, response: {response} \n")
+    # print(f"Empathy score: {score}, Reason: {reason}, question: {question}, response: {response} \n")
     return score, reason
